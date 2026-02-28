@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 பயிர் விளைச்சல் மதிப்பீட்டு மாதிரி</title>
+    <!-- CSS link (Flask static file) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 பயிர் விளைச்சல் மதிப்பீட்டு மாதிரி</h1>
+        <form id="predictionForm">
+            <!-- மாவட்டம் dropdown -->
+            <div class="form-group">
+                <label>📍 மாவட்டம்:</label>
+                <select id="district" name="district" required>
+                    <option value="தஞ்சாவூர்">தஞ்சாவூர்</option>
+                    <option value="திருவாரூர்">திருவாரூர்</option>
+                    <option value="நாகப்பட்டினம்">நாகப்பட்டினம்</option>
+                    <option value="மயிலாடுதுறை">மயிலாடுதுறை</option>
+                    <option value="கடலூர்">கடலூர்</option>
+                    <option value="புதுக்கோட்டை">புதுக்கோட்டை</option>
+                    <option value="திருச்சிராப்பள்ளி">திருச்சிராப்பள்ளி</option>
+                </select>
+            </div>
+
+            <!-- பருவம் dropdown -->
+            <div class="form-group">
+                <label>🌦️ பருவம்:</label>
+                <select id="season" name="season" required>
+                    <option value="குறுவை">குறுவை</option>
+                    <option value="சம்பா">சம்பா</option>
+                    <option value="நவரை">நவரை</option>
+                    <option value="பிசனம்">பிசனம்</option>
+                    <option value="பின்பட்டம்">பின்பட்டம்</option>
+                    <option value="கார்">கார்</option>
+                </select>
+            </div>
+
+            <!-- பயிர் ரகம் dropdown -->
+            <div class="form-group">
+                <label>🌱 பயிர் ரகம்:</label>
+                <select id="crop" name="crop" required>
+                    <option value="பொன்னி">பொன்னி</option>
+                    <option value="பிபிஆர்">பிபிஆர்</option>
+                    <option value="ஏடிடி">ஏடிடி</option>
+                    <option value="சிஆர்1009">சிஆர்1009</option>
+                    <option value="கிச்சடி சம்பா">கிச்சடி சம்பா</option>
+                    <option value="இராஜதுரை">இராஜதுரை</option>
+                    <option value="மாப்பிள்ளை சம்பா">மாப்பிள்ளை சம்பா</option>
+                </select>
+            </div>
+
+            <!-- வெப்பநிலை -->
+            <div class="form-group">
+                <label>🌡️ வெப்பநிலை (°C):</label>
+                <input type="number" id="temperature" name="temperature" step="0.1" min="20" max="45" value="32" required>
+            </div>
+
+            <!-- மழைப்பொழிவு -->
+            <div class="form-group">
+                <label>☔ மழைப்பொழிவு (mm):</label>
+                <input type="number" id="rainfall" name="rainfall" step="1" min="0" max="2000" value="850" required>
+            </div>
+
+            <!-- மண் ஈரப்பதம் -->
+            <div class="form-group">
+                <label>💧 மண் ஈரப்பதம் (%):</label>
+                <input type="number" id="humidity" name="humidity" step="1" min="20" max="100" value="65" required>
+            </div>
+
+            <!-- உரம் -->
+            <div class="form-group">
+                <label>🧪 உரம் (kg/ஏக்கர்):</label>
+                <input type="number" id="fertilizer" name="fertilizer" step="1" min="0" max="300" value="120" required>
+            </div>
+
+            <!-- நீர்ப்பாசன நாட்கள் -->
+            <div class="form-group">
+                <label>💦 நீர்ப்பாசன நாட்கள்:</label>
+                <input type="number" id="irrigation_days" name="irrigation_days" step="1" min="0" max="60" value="30" required>
+            </div>
+
+            <!-- பூச்சித் தாக்குதல் -->
+            <div class="form-group">
+                <label>🐛 பூச்சித் தாக்குதல்:</label>
+                <select id="pest_attack" name="pest_attack">
+                    <option value="0">இல்லை</option>
+                    <option value="1">உள்ளது</option>
+                </select>
+            </div>
+
+            <!-- கணிக்கும் பொத்தான் -->
+            <button type="submit" class="btn-predict">🔮 விளைச்சலை கணிக்கவும்</button>
+        </form>
+
+        <!-- Loading indicator -->
+        <div class="loading" id="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>கணிக்கப்படுகிறது...</p>
+        </div>
+
+        <!-- Result container -->
+        <div class="result" id="result" style="display:none;">
+            <h2>📊 முடிவுகள்</h2>
+            <div class="yield-value" id="predictedYield">0</div>
+            <p style="text-align:center;">கிலோ/ஏக்கர்</p>
+            <div class="recommendations" id="recommendationsList"></div>
+            <button class="btn-reset" onclick="resetForm()">🔄 மீண்டும் முயற்சிக்க</button>
+        </div>
+    </div>
+
+    <!-- JavaScript link (Flask static file) -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
